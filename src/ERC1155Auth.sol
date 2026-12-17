@@ -16,21 +16,22 @@ contract ERC1155Auth is IERC1155Auth, ERC1155, AccessControl {
 
     mapping(uint256 => string) private _tokenURIs;
 
-    function hasToken(address _user,uint256 _tokenId) external view override returns (bool) {
+    function hasToken(address _user, uint256 _tokenId) external view override returns (bool) {
         return balanceOf(_user, _tokenId) > 0;
     }
 
-    function mint(address account, uint256 amount, string memory _tokenUri)
-        public
-        onlyRole(Roles.MINTER_ROLE)
-    {
+    function mint(address account, uint256 amount, string memory _tokenUri) public onlyRole(Roles.MINTER_ROLE) {
         uint256 newTokenId = currentTokenId;
         currentTokenId++;
         _mint(account, newTokenId, amount, "");
         _tokenURIs[newTokenId] = _tokenUri;
     }
 
-    function updateTokenUri(uint256 _tokenId, string memory _newTokenUri) external override onlyRole(Roles.MANAGER_ROLE) {
+    function updateTokenUri(uint256 _tokenId, string memory _newTokenUri)
+        external
+        override
+        onlyRole(Roles.MANAGER_ROLE)
+    {
         _tokenURIs[_tokenId] = _newTokenUri;
     }
 
@@ -45,12 +46,7 @@ contract ERC1155Auth is IERC1155Auth, ERC1155, AccessControl {
         _mintBatch(to, ids, amounts, data);
     }
 
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        override(ERC1155, AccessControl)
-        returns (bool)
-    {
+    function supportsInterface(bytes4 interfaceId) public view override(ERC1155, AccessControl) returns (bool) {
         return super.supportsInterface(interfaceId);
     }
 }
